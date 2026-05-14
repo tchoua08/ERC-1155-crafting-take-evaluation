@@ -4,8 +4,10 @@ import { join } from "node:path";
 const STATE_PATH = join(process.cwd(), ".erc1155-bench-state.json");
 
 export function defaultState() {
+  const inventory = { "1": 3, "2": 3, "3": 1 };
   return {
-    inventory: { "1": 3, "2": 3, "3": 1 },
+    initialBalances: { ...inventory },
+    inventory,
     tokenA: 1,
     tokenB: 2,
     opsLog: [],
@@ -16,8 +18,10 @@ export function loadState() {
   if (!existsSync(STATE_PATH)) return defaultState();
   try {
     const raw = JSON.parse(readFileSync(STATE_PATH, "utf8"));
+    const fallback = defaultState();
     return {
-      inventory: raw.inventory ?? { ...defaultState().inventory },
+      initialBalances: raw.initialBalances ?? { ...fallback.initialBalances },
+      inventory: raw.inventory ?? { ...fallback.inventory },
       tokenA: raw.tokenA ?? 1,
       tokenB: raw.tokenB ?? 2,
       opsLog: Array.isArray(raw.opsLog) ? raw.opsLog : [],

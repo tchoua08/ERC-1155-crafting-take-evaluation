@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node src/index.js",
-    "score": "node src/index.js run reset submit"
+    "score": "node src/index.js run reset pair 1 2 craft submit"
   },
   "dependencies": {
     "cli-table3": "^0.6.5",

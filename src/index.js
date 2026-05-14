@@ -102,11 +102,16 @@ function runCommand(cmd, parts) {
       return 0;
     }
 
-    case "craft":
-      craft();
+    case "craft": {
+      const crafted = craft();
+      if (!crafted) {
+        console.error(pc.red("Craft failed: unknown recipe or insufficient balance."));
+        return 1;
+      }
       printBalances("Balances after craft()");
       console.log(`Ops logged: ${getOpsLog().length}`);
       return 0;
+    }
 
     case "reset":
       reset();
